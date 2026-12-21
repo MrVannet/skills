@@ -1,13 +1,6 @@
 ---
 name: drawing-sheet-ui
-description: >-
-  Load this skill when designing, building, restyling or reviewing a web UI in the "technical
-  drawing sheet" style, with square hairline frames, corner brackets, dashed title strips, mono
-  uppercase labels, a dot-matrix display face and one teal-green accent, dark-first with a light
-  mirror. Fits dashboards, admin and control panels, monitoring tools, settings pages and sign-in
-  screens, in any stack (plain HTML/CSS/JS, server templates, React, Vue, Svelte, web components).
-  Ships a ready stylesheet, behaviour script, self-hosted fonts and a starter page, so pages are
-  composed from existing classes instead of re-deriving the design.
+description: Load this skill when designing, building, restyling or reviewing a web UI in the "technical drawing sheet" style, with square hairline frames, corner brackets, dashed title strips, mono uppercase labels, a dot-matrix display face and one teal-green accent, dark-first with a light mirror. Fits dashboards, admin and control panels, monitoring tools, settings pages and sign-in screens, in any stack (plain HTML/CSS/JS, server templates, React, Vue, Svelte, web components). Ships a ready stylesheet, behaviour script, self-hosted fonts and a starter page, so pages are composed from existing classes instead of re-deriving the design.
 user-invocable: true
 ---
 
