@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>Overview · Product</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bitcount-grid-double.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="drawing-sheet.css">
+<script src="theme.js"></script>
+<script src="drawing-sheet.js" defer></script>
+</head>
+<body>
+<!-- Starter shell. Replace every {…} placeholder; keep the structure. Page content goes in .content. -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-top">
+      <a class="brand" href="index.html">
+        <div class="mark"><b>./</b>{Product}</div>
+        <span><i>//</i> {tagline}</span>
+      </a>
+      <span class="side-where" aria-hidden="true"><i>{section}</i><b>{Page title}</b></span>
+      <button type="button" class="menu-toggle" aria-controls="side-drawer" aria-expanded="false" aria-label="Open menu"><span></span></button>
+    </div>
+    <div class="side-drawer" id="side-drawer">
+      <div class="drawer-head"><span>menu</span><button type="button" class="drawer-close" data-menu-close aria-label="Close menu">×</button></div>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" class="active" aria-current="page">Overview</a>
+        <a href="items.html">Items</a>
+        <div class="label">Admin</div>
+        <a href="settings.html">Settings</a>
+      </nav>
+      <div class="who">
+        <details class="who-menu">
+          <summary class="who-trigger">
+            <span class="avatar" aria-hidden="true">{in}</span>
+            <span class="who-id"><span class="who-name">{Full name}</span><span class="who-access">{access line}</span></span>
+            <span class="role role-admin">{role}</span>
+            <span class="caret" aria-hidden="true"></span>
+          </summary>
+          <div class="who-panel">
+            <div class="who-strip">signed in</div>
+            <a class="who-cell" href="account.html">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/></svg></span>
+              Account<span class="go" aria-hidden="true">→</span>
+            </a>
+            <a class="who-cell out" href="login.html">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><path d="M9 2H3v12h6M7 8h7M11.5 5.5 14 8l-2.5 2.5"/></svg></span>
+              Sign out<span class="go" aria-hidden="true">→</span>
+            </a>
+            <div class="theme-switch" role="group" aria-label="Theme">
+              <button type="button" data-theme-set="system" aria-pressed="false"><span aria-hidden="true">◐</span>Auto</button>
+              <button type="button" data-theme-set="light" aria-pressed="false"><span aria-hidden="true">☀</span>Light</button>
+              <button type="button" data-theme-set="dark" aria-pressed="false"><span aria-hidden="true">☾</span>Dark</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="side-backdrop" data-menu-close aria-hidden="true"></div>
+  </aside>
+
+  <main class="main">
+    <div class="strip" aria-hidden="true">
+      <span>dwg <b>{abc-001}</b></span>
+      <span>{section} · <b>{Page title}</b></span>
+      <span>user <b>{username}</b></span>
+      <span class="grow"></span>
+      <span class="status"><span class="status-square"></span>system live</span>
+    </div>
+    <div class="content">
+      <p class="kicker">{section}</p>
+
+      <!-- ===== page content: replace from here ===== -->
+      <div class="page-head">
+        <h1>{Page title}</h1>
+        <span class="badge online">live</span>
+        <div class="actions"><button type="button" class="primary" data-open="item-dialog" data-reset data-title="Add item">Add item</button></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="value">3 / 4</div><div class="label">Items online</div></div>
+        <div class="stat"><div class="value">128</div><div class="label">Queue</div></div>
+        <div class="stat"><div class="value"><span class="badge ok">running</span></div><div class="label">Automation</div></div>
+      </div>
+
+      <section class="panel">
+        <h2>Items</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Address</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>item-01</strong></td><td class="mono">10.0.0.12:4370</td><td><span class="badge online">online</span></td>
+              <td class="actions">
+                <button type="button" class="small" data-open="item-dialog" data-title="Edit item-01" data-fill='{"name": "item-01", "address": "10.0.0.12:4370", "enabled": true}'>Edit</button>
+                <button type="button" class="small ghost-danger" data-confirm="Remove item-01? Its history is kept.">Remove</button>
+              </td>
+            </tr>
+          </tbody>
+        </table></div>
+      </section>
+      <!-- ===== page content: to here ===== -->
+    </div>
+  </main>
+</div>
+
+<dialog id="item-dialog" aria-labelledby="item-dialog-title">
+  <form data-action="save-item">
+    <header><span id="item-dialog-title" data-title>Item</span><button type="button" class="small" data-close>Close</button></header>
+    <div class="body form-grid">
+      <div class="field"><label for="d-name">Name</label><input id="d-name" name="name" class="mono" required></div>
+      <div class="field"><label for="d-addr">Address</label><input id="d-addr" name="address" class="mono"></div>
+      <label class="check wide"><input type="checkbox" name="enabled"> Enabled</label>
+    </div>
+    <footer><button type="button" data-close>Cancel</button><button class="primary" type="submit">Save item <span class="spinner" hidden></span></button></footer>
+  </form>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+
+<dialog id="confirm-dialog" class="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <form method="dialog">
+    <header><span id="confirm-title">Confirm</span><span class="tag" aria-hidden="true">action required</span></header>
+    <div class="body"><p class="confirm-mark" aria-hidden="true">?</p><p id="confirm-message"></p></div>
+    <footer><button type="submit" value="cancel" data-confirm-cancel>Cancel</button><button type="submit" value="ok" class="primary" data-confirm-ok>Confirm</button></footer>
+  </form>
+</dialog>
+</body>
+</html>
