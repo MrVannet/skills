@@ -23,6 +23,20 @@
         "type": "new",
         "publishedAt": "2026-12-11T03:24:26.169Z"
     },
+    "MrVannet/flutter-project-structure": {
+        "author": "MrVannet",
+        "verified": true,
+        "submittedBy": "MrVannet",
+        "issue": 61,
+        "type": "import",
+        "source": {
+            "repo": "MrVannet/flutter-project-structure-skill",
+            "ref": "catalog",
+            "sha": "b056c5214b475aa41f6951e9810de27e0b431881",
+            "path": "flutter-project-structure"
+        },
+        "publishedAt": "2026-12-25T04:57:55.316Z"
+    },
     "panhanheb/image-processing": {
         "author": "panhanheb",
         "verified": true,
