@@ -1,11 +1,11 @@
 # FCM configuration
 
-Use official firebase_core and firebase_messaging. The template integrates FcmService.initialize in mainCommon after ConfigReader; FCM is disabled until fcm_enabled=true with supplied registrations. Resolve compatible versions on the actual Flutter SDK before use. No custom FCM package; flutter_local_notifications only displays pushes while the app is open.
+Use official firebase_core and firebase_messaging. The template integrates FcmService.initialize in mainCommon after ConfigReader; FCM is disabled until fcm_enabled=true with supplied registrations. Choose versions with scripts/plan_dependencies.py. No custom FCM package; flutter_local_notifications only displays pushes while the app is open.
 
 ## Environment isolation
 - Register the Android/iOS applications for each flavor in its designated Firebase project (prefer separate projects for each environment). Use real platform-specific app IDs and project IDs in Dart config; package names/bundle IDs must agree with native files.
 - Merge native setup described in android-flavors.md and ios-flavors.md before enabling Firebase. Native Firebase can initialize ahead of Dart, so correct build-time file selection and disabled messaging auto-init are essential; runtime checks are a second layer.
-- Initialize the default Firebase app once. Identity mismatch stops startup. Never configure default production as a fallback. Use approved non-production apps only for delivery tests.
+- `FirebaseSetup.ensureInitialized()` initializes the default Firebase app once, shared with Crashlytics. Identity mismatch stops startup. Never configure default production as a fallback. Use approved non-production apps only for delivery tests.
 
 ## Notification lifecycle
 - FcmService.requestPermission handles the SDK response; auto-init is enabled only for authorized/provisional access. Persist permission-request state where needed; on Android 13+ denied can also mean not requested. Do not request repeatedly or without context. APNs token may not be available immediately; defer FCM retrieval and retry when ready.

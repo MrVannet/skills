@@ -1,4 +1,4 @@
-# Flutter Project Structure — v1.6.0
+# Flutter Project Structure — v1.9.0
 
 This ZIP is the revised uploaded Agent Skill, not a standalone Flutter application. Start with SKILL.md. Original architecture guidance has been moved to references/architecture.md. Existing BLoC, Dio, GoRouter, auth, local/secure storage, localization, widgets and tests are retained.
 
@@ -9,7 +9,7 @@ python3 scripts/validate_structure.py
 python3 scripts/validate_structure.py --project /path/to/flutter-app
 ```
 
-Copy/adapt only required templates, merge native configuration with existing project, use real app IDs and Firebase files, and resolve actual package versions. The Firebase package constraints are deliberately broad; pin compatible resolved versions in your app. Actual backend, notification payload and credential contracts are not supplied. See VALIDATION.md for executed checks and limitations.
+Copy/adapt only required templates, merge native configuration with existing project, use real app IDs and Firebase files, and resolve actual package versions. Package versions are chosen per project with scripts/plan_dependencies.py. Actual backend, notification payload and credential contracts are not supplied. See VALIDATION.md for executed checks and limitations.
 
 ## Generate and validate a full fixture on macOS
 
@@ -101,3 +101,25 @@ Existing projects keep working with the old folders; move them only if wanted.
 - The full scaffold now needs Flutter 3.44+ (Dart 3.12+), Android SDK 37 and
   Android Gradle plugin 9.1.1+. Setup steps are in
   [references/fcm-configuration.md](references/fcm-configuration.md).
+
+## v1.8.0 crash reports with Firebase Crashlytics
+
+- New `CrashReportingService`: sends uncaught errors from release builds, with
+  URLs and response content removed from network and data-format errors.
+- Its own `crashlytics_enabled` setting per flavor, off by default and separate
+  from push notifications.
+- Android and iOS setup, including symbol upload, is in
+  [references/crashlytics-configuration.md](references/crashlytics-configuration.md).
+
+## v1.9.0 package versions chosen by the project
+
+- No fixed package versions any more. `flutter pub add` chooses the newest
+  release that fits the project's Flutter version and writes the real number.
+- New read-only `scripts/plan_dependencies.py` prints that command for the
+  packages a project is missing. Packages it already has are kept.
+- `scripts/tested_versions.json` holds the tested range. The script warns about
+  versions outside it, and `--tested` gives a fallback command.
+
+```bash
+python3 scripts/plan_dependencies.py --project /path/to/flutter-app
+```
